@@ -19,4 +19,4 @@ export const MovieSearch = ({ value, onChange }: MovieSearchProps) => (
       className="h-11 rounded-full bg-muted/40 pl-10 [&::-webkit-search-cancel-button]:appearance-none"
     />
   </div>
-);  
+);

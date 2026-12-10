@@ -41,3 +41,5 @@ type HallId = keyof typeof HALLS;
 export const hallIds = Object.keys(HALLS) as HallId[];
 
 export const SHOWTIMES = ["10:00", "13:00", "16:00", "19:00"];
+
+export const PRICES = { standart: 20000, vip: 40000 };

@@ -1,10 +1,10 @@
 type Hall = {
-    rows: number;
-    columns: number;
-    removed: string[];
-    vipRows: string[];
-    aislesAfter: number[];
-}
+  rows: number;
+  columns: number;
+  removed: string[];
+  vipRows: string[];
+  aislesAfter: number[];
+};
 
 type Movie = {
   backdrop_path: string | null;
@@ -18,6 +18,11 @@ type Movie = {
 };
 
 type ScreeningMovie = Movie & {
-  hall: string;
+  hall: "A" | "B" | "C" | "D" | "E";
   time: string;
+};
+
+type CastMember = {
+  id: number;
+  name: string;
 };

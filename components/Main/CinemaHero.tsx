@@ -1,6 +1,7 @@
 import { Button } from "../ui/button";
 import { Armchair, ArrowRight, CalendarDays, Star } from "lucide-react";
-import {getGenreNames} from "@/constants/genres";
+import { getGenreNames } from "@/constants/genres";
+import Link from "next/link";
 
 type CinemaHeroProps = { movie: Movie };
 
@@ -22,12 +23,14 @@ export const CinemaHero = ({ movie }: CinemaHeroProps) => (
       </div>
       <p className="mt-5 line-clamp-3 max-w-lg text-sm leading-7 text-zinc-300">{movie.overview}</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Button className="cursor-pointer pl-2 h-12 bg-red-900 px-6 text-white hover:bg-red-950">
-          <Armchair className="size-4.5" /> Get tickets <ArrowRight className="size-4.5" />
-        </Button>
-        <Button className=" cursor-pointer pl-2 h-12 border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white">
+        <Link href={`/movie/${movie.id}`}>
+          <Button className="cursor-pointer pl-2 h-12 bg-red-900 px-6 text-white hover:bg-red-950">
+            <Armchair className="size-4.5" /> Get tickets <ArrowRight className="size-4.5" />
+          </Button>
+        </Link>
+        <Link href="#now-showing" className="inline-flex h-12 items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-6 text-sm font-medium text-white transition-colors hover:bg-white/10">
           <CalendarDays className="size-4.5" /> Browse lineup
-        </Button>
+        </Link>
       </div>
     </div>
   </section>
