@@ -1,12 +1,13 @@
 "use client";
+
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { format } from "date-fns";
 import { bookingSchema, type BookingValues } from "@/schema/register.schema";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { format } from "date-fns";
+import { createBooking } from "../_actions/createBooking";
 import { MovieBookingForm } from "./MovieBookingForm";
-import { useRouter } from "next/navigation";
-import { saveBooking } from "@/lib/booking-storage";
 
 type MovieBookingProps = {
   movie: ScreeningMovie;
@@ -23,26 +24,30 @@ export const MovieBooking = ({ open, onOpenChange, movie, date, seatItems, total
     resolver: zodResolver(bookingSchema),
     defaultValues: { name: "", phoneNumber: "" },
   });
-  const onSubmit = (values: BookingValues) => {
-    const id = crypto.randomUUID();
 
-    saveBooking({
-      id,
+  const onSubmit = async (values: BookingValues) => {
+    const result = await createBooking({
       name: values.name,
       phoneNumber: values.phoneNumber,
       title: movie.title,
       hall: movie.hall,
       poster_path: movie.poster_path,
-      date: format(date, "EEEE, MMMM, d, yyyy"),
+      date: format(date, "yyyy-MM-dd"),
       time: movie.time,
       seatItems,
       total,
+      movieId: movie.id,
     });
-    console.log(saveBooking);
-    
+
+    if (!result.ok) {
+      form.setError("root", { message: result.error });
+      return;
+    }
+
     onOpenChange(false);
-    router.push(`/ticket/${id}`);
+    router.push(`/ticket/${result.id}`);
   };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-9/10 overflow-y-auto sm:max-w-lg">

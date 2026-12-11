@@ -1,12 +1,14 @@
 import { HALLS, PRICES } from "@/constants/halls";
+import { X } from "lucide-react";
 
 type MovieChooseSeatProps = {
   movie: ScreeningMovie;
   selectedSeats: string[];
+  takenSeats: string[];
   onToggle: (seat: string) => void;
 };
 
-export const MovieChooseSeat = ({ movie, selectedSeats, onToggle }: MovieChooseSeatProps) => {
+export const MovieChooseSeat = ({ movie, selectedSeats, onToggle, takenSeats }: MovieChooseSeatProps) => {
   const hall: Hall = HALLS[movie.hall];
   const totalSeats = hall.rows * hall.columns - hall.removed.length;
 
@@ -37,6 +39,10 @@ export const MovieChooseSeat = ({ movie, selectedSeats, onToggle }: MovieChooseS
                   <div className="flex items-center justify-center gap-2 rounded-lg px-2 py-1">
                     {Array.from({ length: hall.columns }, (_, columnIndex) => {
                       const seatId = rowLabel + (columnIndex + 1);
+                      const isTaken = takenSeats.includes(seatId);
+                      {
+                        isTaken ? <X className="size-3.5" /> : columnIndex + 1;
+                      }
                       const isSelected = selectedSeats.includes(seatId);
                       const aisleGap = hall.aislesAfter.includes(columnIndex + 1) ? "mr-5" : "";
                       if (hall.removed.includes(seatId)) {
@@ -45,12 +51,22 @@ export const MovieChooseSeat = ({ movie, selectedSeats, onToggle }: MovieChooseS
                       return (
                         <div key={seatId} className={aisleGap}>
                           <button
+                            disabled={isTaken}
                             onClick={() => onToggle(seatId)}
                             aria-pressed={isSelected}
-                            className={`h-8 w-8 shrink-0 rounded-t-lg rounded-b border-b-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring
-                              ${isSelected ? "bg-primary text-primary-foreground shadow-md shadow-primary/20 border-[#9F0712]" : isVip ? "border-amber-500/60 bg-amber-500/15 text-foreground hover:bg-amber-500/30" : "border-zinc-500/40 bg-zinc-500/20 text-foreground hover:bg-zinc-500/40"}`}
+                            aria-label={`Seat ${seatId}${isTaken ? ", taken" : ""}`}
+                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-t-lg rounded-b border-b-3 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring
+                            ${
+                              isTaken
+                                ? "cursor-not-allowed border-zinc-700 bg-zinc-800/50 text-zinc-600"
+                                : isSelected
+                                  ? "border-zinc-300 bg-white font-bold text-black ring-1 ring-zinc-400"
+                                  : isVip
+                                    ? "border-amber-500/60 bg-amber-500/15 text-foreground hover:bg-amber-500/30"
+                                    : "border-zinc-500/40 bg-zinc-500/20 text-foreground hover:bg-zinc-500/40"
+                            }`}
                           >
-                            {columnIndex + 1}
+                            {isTaken ? <X className="size-3.5" /> : columnIndex + 1}
                           </button>
                         </div>
                       );
@@ -76,7 +92,9 @@ export const MovieChooseSeat = ({ movie, selectedSeats, onToggle }: MovieChooseS
           </span>
         ))}
       </div>
-      <p className="mt-4 text-center text-xs text-muted-foreground">{totalSeats} seats · Standard ₮ {PRICES.standart.toLocaleString()} · Select up to 8 · Use arrow keys to move between seats</p>
+      <p className="mt-4 text-center text-xs text-muted-foreground">
+        {totalSeats} seats · Standard ₮ {PRICES.standart.toLocaleString()} · Select up to 8 · Use arrow keys to move between seats
+      </p>
     </div>
   );
 };

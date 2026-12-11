@@ -4,17 +4,16 @@ import { useEffect, useState } from "react";
 import { format } from "date-fns";
 import { Film } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
-import { loadBooking, type Booking } from "@/lib/booking-storage";
+import type { Booking } from "@/lib/booking-storage";
 import { TicketButton } from "./TicketButton";
 
-const maskPhone = (phone: string) => "•".repeat(phone.length - 2) + phone.slice(-2);
+const maskPhone = (phone: string) => "•".repeat(Math.max(phone.length - 2, 0)) + phone.slice(-2);
 
-export const TicketView = ({ ticketId }: { ticketId: string }) => {
-  const [booking, setBooking] = useState<Booking | null | undefined>();
+type TicketViewProps = { booking: Booking; title?: string };
 
-  useEffect(() => setBooking(loadBooking(ticketId)), [ticketId]);
-
-  if (!booking) return <p className="p-8">{booking === null ? "Ticket not found." : "Loading ticket…"}</p>;
+export const TicketView = ({ booking, title = "Booking confirmed" }: TicketViewProps) => {
+  const [origin, setOrigin] = useState("");
+  useEffect(() => setOrigin(window.location.origin), []);
 
   const details = [
     ["Showtime", booking.time],
@@ -23,7 +22,7 @@ export const TicketView = ({ ticketId }: { ticketId: string }) => {
 
   return (
     <section className="mx-auto max-w-sm px-4 py-6 sm:py-8">
-      <h1 className="mb-5 text-lg font-semibold tracking-tight sm:text-xl">Booking confirmed</h1>
+      <h1 className="mb-5 text-lg font-semibold tracking-tight sm:text-xl">{title}</h1>
 
       <div className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm">
         <div className="flex items-center justify-between gap-3 bg-primary px-4 py-2 text-sm text-primary-foreground">
@@ -66,7 +65,7 @@ export const TicketView = ({ ticketId }: { ticketId: string }) => {
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">Ticket holder</p>
             <p className="wrap-break-word text-base font-semibold">{booking.name}</p>
-            <p className="text-sm text-muted-foreground font-mono">{maskPhone(booking.phoneNumber)}</p>
+            <p className="font-mono text-sm text-muted-foreground">{maskPhone(booking.phoneNumber)}</p>
             <p className="mt-2 text-sm">
               Total <strong className="ml-2">₮ {booking.total.toLocaleString()}</strong>
             </p>
@@ -74,8 +73,8 @@ export const TicketView = ({ ticketId }: { ticketId: string }) => {
           </div>
 
           <figure className="flex flex-col items-center border-t border-border pt-3 text-center">
-            <div className="bg-white p-3">
-              <QRCodeSVG value={`${window.location.origin}/ticket/${booking.id}`} size={140} />
+            <div className="min-h-41 bg-white p-3">
+              {origin && <QRCodeSVG value={`${origin}/ticket/${booking.id}?qr=1`} size={140} />}
             </div>
             <figcaption className="mt-1 text-xs font-medium">Scan at the entrance</figcaption>
           </figure>

@@ -6,6 +6,7 @@ import { MovieBookingSummary } from "./MovieBookingSummary";
 import { MovieChooseSeat } from "./MovieChooseSeat";
 import { addDays, format, isPast, isSameDay, isToday, isTomorrow } from "date-fns";
 import { useBooking } from "../_hooks/useBooking";
+import { useTakenSeats } from "../_hooks/useTakenSeats";
 
 const today = new Date();
 const next7Days = Array.from({ length: 7 }, (_, i) => {
@@ -25,6 +26,7 @@ export const MovieShowTime = ({ movie }: { movie: ScreeningMovie }) => {
 
   const hasStarted = isSlotStarted(selectedDate, movie.time);
   const showChooseSeat = isChooseSeat && !hasStarted;
+  const takenSeats = useTakenSeats(movie.id, format(selectedDate, "yyyy-MM-dd"), movie.time, showChooseSeat);
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-12 pb-28 sm:px-8 lg:pb-12">
@@ -58,7 +60,7 @@ export const MovieShowTime = ({ movie }: { movie: ScreeningMovie }) => {
         </Button>
 
         <div className="mt-12 grid grid-cols-1 gap-8 lg:flex">
-          {showChooseSeat ? <MovieChooseSeat movie={movie} selectedSeats={selectedSeats} onToggle={toggleSeat} /> : <MovieSeat movie={movie} />}
+          {showChooseSeat  ? <MovieChooseSeat movie={movie} selectedSeats={selectedSeats} takenSeats={takenSeats} onToggle={toggleSeat} /> : <MovieSeat movie={movie} />}
           <MovieBookingSummary movie={movie} date={selectedDate} seats={selectedSeats} timePicked={showChooseSeat} />
         </div>
       </section>
