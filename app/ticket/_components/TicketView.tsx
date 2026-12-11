@@ -24,7 +24,7 @@ export const TicketView = ({ booking, title = "Booking confirmed" }: TicketViewP
     <section className="mx-auto max-w-sm px-4 py-6 sm:py-8">
       <h1 className="mb-5 text-lg font-semibold tracking-tight sm:text-xl">{title}</h1>
 
-      <div className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm">
+      <div id="ticket-card" className="overflow-hidden rounded-xl border border-border bg-card text-card-foreground shadow-sm">
         <div className="flex items-center justify-between gap-3 bg-primary px-4 py-2 text-sm text-primary-foreground">
           <span className="inline-flex items-center gap-2 font-semibold">
             <Film className="size-4" /> Box Office
@@ -73,15 +73,13 @@ export const TicketView = ({ booking, title = "Booking confirmed" }: TicketViewP
           </div>
 
           <figure className="flex flex-col items-center border-t border-border pt-3 text-center">
-            <div className="min-h-41 bg-white p-3">
-              {origin && <QRCodeSVG value={`${origin}/ticket/${booking.id}?qr=1`} size={140} />}
-            </div>
+            <div className="min-h-41 bg-white p-3">{origin && <QRCodeSVG value={`${origin}/ticket/${booking.id}?qr=1`} size={140} />}</div>
             <figcaption className="mt-1 text-xs font-medium">Scan at the entrance</figcaption>
           </figure>
         </div>
       </div>
 
-      <TicketButton />
+      <TicketButton targetId="ticket-card" fileName={`ticket-${booking.id.slice(0, 8)}`} title={booking.title} />
     </section>
   );
 };
