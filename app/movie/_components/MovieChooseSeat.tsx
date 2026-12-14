@@ -40,9 +40,6 @@ export const MovieChooseSeat = ({ movie, selectedSeats, onToggle, takenSeats }: 
                     {Array.from({ length: hall.columns }, (_, columnIndex) => {
                       const seatId = rowLabel + (columnIndex + 1);
                       const isTaken = takenSeats.includes(seatId);
-                      {
-                        isTaken ? <X className="size-3.5" /> : columnIndex + 1;
-                      }
                       const isSelected = selectedSeats.includes(seatId);
                       const aisleGap = hall.aislesAfter.includes(columnIndex + 1) ? "mr-5" : "";
                       if (hall.removed.includes(seatId)) {
