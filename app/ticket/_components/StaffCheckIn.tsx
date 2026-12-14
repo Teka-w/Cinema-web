@@ -55,8 +55,7 @@ export const StaffCheckIn = ({ ticketId, checkedIn }: Props) => {
 
         {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
         <p className="mt-3 text-xs text-muted-foreground">
-          Checking in admits everyone on this ticket.
-          {redirecting && " Returning to the scanner…"}
+          {redirecting ? " Returning to the scanner…" : "Checking in admits everyone on this ticket."}
         </p>
       </form>
     </section>
